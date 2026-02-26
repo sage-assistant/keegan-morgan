@@ -1,0 +1,2488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>INTERPOL RED NOTICE — KEEGAN MORGAN</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Special+Elite&family=Source+Code+Pro:wght@400;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --navy: #0a0e1a;
+  --navy-light: #111729;
+  --interpol-blue: #003da5;
+  --red: #c8102e;
+  --red-dark: #9b0c23;
+  --gold: #d4a853;
+  --gold-dim: #a3803d;
+  --white: #f0f0f0;
+  --grey: #8892a4;
+  --grey-dark: #3a4255;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--navy);
+  color: var(--white);
+  font-family: 'Inter', sans-serif;
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+.serif { font-family: 'Playfair Display', serif; }
+.mono { font-family: 'Source Code Pro', monospace; }
+.typewriter { font-family: 'Special Elite', cursive; }
+
+/* ── SCANLINES OVERLAY ── */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0,0,0,0.03) 2px,
+    rgba(0,0,0,0.03) 4px
+  );
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* ── SPLASH SCREEN ── */
+#splash {
+  position: fixed;
+  inset: 0;
+  background: var(--navy);
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  transition: opacity 0.8s ease, visibility 0.8s ease;
+}
+
+#splash.hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.splash-inner {
+  text-align: center;
+  max-width: 560px;
+  padding: 2rem;
+}
+
+.splash-border {
+  border: 2px solid var(--red);
+  padding: 3rem 2.5rem;
+  position: relative;
+  background: rgba(200, 16, 46, 0.03);
+}
+
+.splash-border::before,
+.splash-border::after {
+  content: 'CLASSIFIED';
+  position: absolute;
+  font-family: 'Source Code Pro', monospace;
+  font-size: 0.65rem;
+  color: var(--red);
+  letter-spacing: 4px;
+  opacity: 0.5;
+}
+
+.splash-border::before { top: -8px; left: 20px; }
+.splash-border::after { bottom: -8px; right: 20px; }
+
+.splash-title {
+  font-family: 'Source Code Pro', monospace;
+  font-size: clamp(1.2rem, 3vw, 1.8rem);
+  color: var(--red);
+  letter-spacing: 6px;
+  margin-bottom: 1.5rem;
+  text-transform: uppercase;
+  animation: pulse-red 2s ease-in-out infinite;
+}
+
+@keyframes pulse-red {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+.splash-subtitle {
+  font-family: 'Source Code Pro', monospace;
+  font-size: 0.75rem;
+  color: var(--grey);
+  letter-spacing: 2px;
+  margin-bottom: 2rem;
+  text-transform: uppercase;
+}
+
+.splash-label {
+  font-family: 'Source Code Pro', monospace;
+  font-size: 0.7rem;
+  color: var(--gold);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 0.75rem;
+}
+
+.access-input-wrap {
+  display: flex;
+  gap: 0;
+  margin-bottom: 1.5rem;
+}
+
+.access-input {
+  flex: 1;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid var(--grey-dark);
+  border-right: none;
+  padding: 0.8rem 1rem;
+  color: var(--white);
+  font-family: 'Source Code Pro', monospace;
+  font-size: 1rem;
+  letter-spacing: 4px;
+  outline: none;
+  text-transform: uppercase;
+}
+
+.access-input::placeholder {
+  color: var(--grey-dark);
+  letter-spacing: 2px;
+}
+
+.access-input:focus {
+  border-color: var(--interpol-blue);
+  background: rgba(0, 61, 165, 0.08);
+}
+
+.access-btn {
+  background: var(--red);
+  border: 1px solid var(--red);
+  color: var(--white);
+  font-family: 'Source Code Pro', monospace;
+  font-size: 0.75rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  padding: 0.8rem 1.5rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.access-btn:hover { background: var(--red-dark); }
+
+.access-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.splash-disclaimer {
+  font-family: 'Source Code Pro', monospace;
+  font-size: 0.6rem;
+  color: var(--grey-dark);
+  line-height: 1.8;
+  letter-spacing: 0.5px;
+}
+
+.verifying-msg {
+  display: none;
+  font-family: 'Source Code Pro', monospace;
+  font-size: 0.85rem;
+  color: var(--gold);
+  letter-spacing: 3px;
+  margin-bottom: 1rem;
+}
+
+.verifying-msg.active { display: block; }
+
+/* ── MAIN CONTENT ── */
+#main-content {
+  display: none;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+
+#main-content.visible {
+  display: block;
+  opacity: 1;
+}
+
+/* ── TOP CLASSIFIED BAR ── */
+.top-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 999;
+  background: rgba(10, 14, 26, 0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(200, 16, 46, 0.3);
+  padding: 0.5rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: 'Source Code Pro', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 2px;
+  color: var(--grey);
+  text-transform: uppercase;
+  transform: translateY(-100%);
+  transition: transform 0.4s ease;
+}
+
+.top-bar.visible { transform: translateY(0); }
+
+.top-bar-red {
+  color: var(--red);
+  animation: pulse-red 2s ease-in-out infinite;
+}
+
+/* ── SECTION STYLES ── */
+section {
+  padding: 6rem 2rem;
+  max-width: 1100px;
+  margin: 0 auto;
+  position: relative;
+}
+
+.section-label {
+  font-family: 'Source Code Pro', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 4px;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: 0.75rem;
+  opacity: 0.8;
+}
+
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 900;
+  margin-bottom: 2rem;
+  line-height: 1.1;
+}
+
+.section-divider {
+  width: 80px;
+  height: 2px;
+  background: var(--red);
+  margin-bottom: 3rem;
+}
+
+/* ── HERO ── */
+#hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-top: 5rem;
+  text-align: center;
+}
+
+.interpol-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.interpol-logo {
+  width: 60px;
+  height: 60px;
+  border: 2px solid var(--interpol-blue);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Source Code Pro', monospace;
+  font-size: 0.55rem;
+  font-weight: 700;
+  color: var(--interpol-blue);
+  letter-spacing: 1px;
+  flex-shrink: 0;
+}
+
+.interpol-title-text {
+  font-family: 'Source Code Pro', monospace;
+  font-size: clamp(0.7rem, 1.5vw, 0.85rem);
+  letter-spacing: 6px;
+  color: var(--interpol-blue);
+  text-transform: uppercase;
+}
+
+.notice-type {
+  font-family: 'Source Code Pro', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 4px;
+  color: var(--red);
+  text-transform: uppercase;
+  margin-bottom: 2rem;
+  padding: 0.3rem 1.5rem;
+  border: 1px solid var(--red);
+  display: inline-block;
+}
+
+.wanted-text {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(5rem, 15vw, 12rem);
+  font-weight: 900;
+  color: var(--red);
+  letter-spacing: 0.05em;
+  line-height: 0.9;
+  margin-bottom: 2rem;
+  cursor: default;
+  user-select: none;
+  position: relative;
+  transition: all 0.15s ease;
+}
+
+.wanted-text.glitch {
+  animation: glitch-text 0.3s ease;
+}
+
+@keyframes glitch-text {
+  0% { transform: translate(0); }
+  20% { transform: translate(-4px, 2px); filter: hue-rotate(90deg); }
+  40% { transform: translate(4px, -2px); filter: hue-rotate(180deg); }
+  60% { transform: translate(-2px, -3px); filter: hue-rotate(270deg); }
+  80% { transform: translate(3px, 1px); filter: hue-rotate(360deg); }
+  100% { transform: translate(0); filter: hue-rotate(0); }
+}
+
+.nice-try {
+  display: none;
+  font-family: 'Source Code Pro', monospace;
+  font-size: 1rem;
+  color: var(--gold);
+  letter-spacing: 4px;
+  margin-bottom: 1.5rem;
+  animation: flicker 0.5s ease;
+}
+
+@keyframes flicker {
+  0%, 20%, 40%, 60%, 80%, 100% { opacity: 1; }
+  10%, 30%, 50%, 70%, 90% { opacity: 0.3; }
+}
+
+.nice-try.active { display: block; }
+
+.mugshot-area {
+  width: 200px;
+  height: 250px;
+  margin: 0 auto 2.5rem;
+  border: 3px solid var(--grey-dark);
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255,255,255,0.02);
+}
+
+.mugshot-area::before {
+  content: '';
+  position: absolute;
+  inset: 8px;
+  border: 1px solid var(--grey-dark);
+}
+
+.mugshot-silhouette {
+  width: 100px;
+  opacity: 0.15;
+}
+
+.mugshot-label {
+  position: absolute;
+  bottom: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--navy);
+  padding: 0 1rem;
+  font-family: 'Source Code Pro', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 3px;
+  color: var(--grey);
+  white-space: nowrap;
+}
+
+.subject-details {
+  max-width: 700px;
+  margin: 2rem auto 0;
+  text-align: left;
+}
+
+.detail-grid {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  gap: 0.6rem 1.5rem;
+  font-size: 0.9rem;
+  margin-bottom: 2.5rem;
+}
+
+.detail-label {
+  font-family: 'Source Code Pro', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 2px;
+  color: var(--gold);
+  text-transform: uppercase;
+  padding-top: 2px;
+}
+
+.detail-value {
+  color: var(--white);
+  font-weight: 400;
+}
+
+.aliases {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.alias-tag {
+  background: rgba(0, 61, 165, 0.15);
+  border: 1px solid rgba(0, 61, 165, 0.3);
+  padding: 0.25rem 0.75rem;
+  font-family: 'Source Code Pro', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 1px;
+  color: var(--interpol-blue);
+}
+
+.charges-section {
+  margin-top: 3rem;
+  border-top: 1px solid var(--grey-dark);
+  padding-top: 2rem;
+}
+
+.charges-title {
+  font-family: 'Source Code Pro', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 4px;
+  color: var(--red);
+  text-transform: uppercase;
+  margin-bottom: 1.5rem;
+}
+
+.charge-item {
+  padding: 1rem 1.25rem;
+  margin-bottom: 0.75rem;
+  border-left: 3px solid var(--red);
+  background: rgba(200, 16, 46, 0.04);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.charge-number {
+  font-family: 'Source Code Pro', monospace;
+  font-size: 0.65rem;
+  color: var(--red);
+  letter-spacing: 2px;
+  display: block;
+  margin-bottom: 0.3rem;
+}
+
+/* ── CLASSIFIED STAMP ── */
+.classified-stamp {
+  position: absolute;
+  font-family: 'Special Elite', cursive;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  color: var(--red);
+  opacity: 0.12;
+  transform: rotate(-12deg);
+  pointer-events: none;
+  white-space: nowrap;
+  text-transform: uppercase;
+  letter-spacing: 4px;
+}
+
+/* ── TIMELINE ── */
+#timeline { padding-top: 4rem; }
+
+.timeline-container {
+  position: relative;
+  padding-left: 3rem;
+}
+
+.timeline-container::before {
+  content: '';
+  position: absolute;
+  left: 8px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: linear-gradient(to bottom, var(--red), var(--interpol-blue), var(--red));
+}
+
+.timeline-item {
+  position: relative;
+  margin-bottom: 3rem;
+  opacity: 0;
+  transform: translateX(-20px);
+  transition: all 0.6s ease;
+}
+
+.timeline-item.revealed {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.timeline-dot {
+  position: absolute;
+  left: -3rem;
+  top: 0.5rem;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid var(--red);
+  background: var(--navy);
+  transform: translateX(calc(-50% + 9px));
+}
+
+.timeline-dot::after {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  border-radius: 50%;
+  background: var(--red);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.timeline-item.revealed .timeline-dot::after { opacity: 1; }
+
+.timeline-year {
+  font-family: 'Source Code Pro', monospace;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--gold);
+  letter-spacing: 3px;
+  margin-bottom: 0.5rem;
+}
+
+.timeline-content {
+  background: rgba(255,255,255,0.02);
+  border: 1px solid rgba(255,255,255,0.06);
+  padding: 1.25rem 1.5rem;
+  font-size: 0.9rem;
+  line-height: 1.7;
+  color: var(--white);
+  position: relative;
+}
+
+.timeline-content::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 3px;
+  height: 100%;
+  background: var(--red);
+  opacity: 0.4;
+}
+
+.timeline-classification {
+  font-family: 'Source Code Pro', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 3px;
+  color: var(--grey-dark);
+  text-transform: uppercase;
+  margin-top: 0.75rem;
+}
+
+/* ── EVIDENCE ROOM ── */
+#evidence { background: linear-gradient(180deg, var(--navy), var(--navy-light), var(--navy)); }
+
+.evidence-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
+}
+
+.evidence-card {
+  background: rgba(255,255,255,0.02);
+  border: 1px solid rgba(255,255,255,0.08);
+  padding: 0;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.5s ease;
+}
+
+.evidence-card.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.evidence-card:hover {
+  border-color: var(--red);
+  background: rgba(200, 16, 46, 0.04);
+}
+
+.evidence-header {
+  background: rgba(200, 16, 46, 0.08);
+  padding: 0.75rem 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+
+.evidence-tag {
+  font-family: 'Source Code Pro', monospace;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 3px;
+  color: var(--red);
+}
+
+.evidence-status {
+  font-family: 'Source Code Pro', monospace;
+  font-size: 0.55rem;
+  letter-spacing: 2px;
+  color: var(--gold);
+  text-transform: uppercase;
+}
+
+.evidence-body {
+  padding: 1.5rem 1.25rem;
+}
+
+.evidence-desc {
+  font-size: 0.9rem;
+  line-height: 1.7;
+  color: var(--white);
+  transition: all 0.3s ease;
+}
+
+.evidence-redacted {
+  display: inline;
+  background: var(--white);
+  color: var(--white);
+  padding: 0 0.3rem;
+  transition: all 0.5s ease;
+  cursor: pointer;
+}
+
+.evidence-card:hover .evidence-redacted,
+.evidence-redacted.revealed {
+  background: transparent;
+  color: var(--gold);
+}
+
+.evidence-footer {
+  padding: 0.5rem 1.25rem 1rem;
+  font-family: 'Source Code Pro', monospace;
+  font-size: 0.55rem;
+  color: var(--grey-dark);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+/* ── WITNESSES ── */
+#witnesses { position: relative; }
+
+.testimony-card {
+  background: rgba(255,255,255,0.02);
+  border: 1px solid rgba(255,255,255,0.06);
+  padding: 2rem;
+  margin-bottom: 1.5rem;
+  position: relative;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.5s ease;
+}
+
+.testimony-card.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.testimony-card::before {
+  content: '\201C';
+  position: absolute;
+  top: 0.5rem;
+  left: 1rem;
+  font-family: 'Playfair Display', serif;
+  font-size: 4rem;
+  color: var(--interpol-blue);
+  opacity: 0.2;
+  line-height: 1;
+}
+
+.testimony-quote {
+  font-size: 1rem;
+  line-height: 1.8;
+  font-style: italic;
+  color: var(--white);
+  margin-bottom: 1.25rem;
+  padding-left: 1rem;
+}
+
+.testimony-source {
+  font-family: 'Source Code Pro', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 2px;
+  color: var(--gold);
+  text-transform: uppercase;
+  padding-left: 1rem;
+}
+
+.testimony-classification {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  font-family: 'Source Code Pro', monospace;
+  font-size: 0.55rem;
+  color: var(--red);
+  letter-spacing: 2px;
+  opacity: 0.6;
+}
+
+/* ── THREAT LEVEL ── */
+#threat-level {
+  background: var(--navy-light);
+  border-top: 1px solid rgba(200, 16, 46, 0.15);
+  border-bottom: 1px solid rgba(200, 16, 46, 0.15);
+  max-width: 100%;
+  padding: 5rem 2rem;
+}
+
+.threat-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.threat-dashboard {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+.threat-panel {
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(255,255,255,0.06);
+  padding: 1.5rem;
+  position: relative;
+}
+
+.panel-title {
+  font-family: 'Source Code Pro', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 3px;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: 1.25rem;
+}
+
+/* Threat meter */
+.threat-meter {
+  height: 24px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 0.75rem;
+}
+
+.threat-fill {
+  height: 100%;
+  width: 40%;
+  background: linear-gradient(90deg, var(--gold), #e8852a, var(--red));
+  transition: width 1s ease;
+  position: relative;
+}
+
+.threat-fill::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: white;
+  animation: pulse-opacity 1s ease-in-out infinite;
+}
+
+@keyframes pulse-opacity {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+.threat-labels {
+  display: flex;
+  justify-content: space-between;
+  font-family: 'Source Code Pro', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 1px;
+  color: var(--grey);
+}
+
+.threat-status-text {
+  font-family: 'Source Code Pro', monospace;
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: 4px;
+  margin-top: 1rem;
+  transition: color 0.5s ease;
+}
+
+/* Ad spend tracker */
+.spend-counter {
+  font-family: 'Source Code Pro', monospace;
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 700;
+  color: var(--gold);
+  margin-bottom: 0.5rem;
+}
+
+.spend-label {
+  font-family: 'Source Code Pro', monospace;
+  font-size: 0.65rem;
+  color: var(--grey);
+  letter-spacing: 2px;
+}
+
+.spend-rate {
+  font-family: 'Source Code Pro', monospace;
+  font-size: 0.75rem;
+  color: var(--red);
+  margin-top: 0.75rem;
+  letter-spacing: 1px;
+}
+
+/* Map panel */
+.map-panel {
+  grid-column: 1 / -1;
+  min-height: 220px;
+  position: relative;
+  overflow: hidden;
+  background: rgba(0, 61, 165, 0.05);
+}
+
+.map-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(0, 61, 165, 0.1) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 61, 165, 0.1) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.map-label {
+  position: absolute;
+  font-family: 'Source Code Pro', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 2px;
+  color: var(--grey);
+  text-transform: uppercase;
+}
+
+.map-cape-town {
+  top: 55%;
+  left: 45%;
+  transform: translate(-50%, -50%);
+}
+
+.map-dot {
+  position: absolute;
+  top: calc(55% - 8px);
+  left: calc(45% - 8px);
+  width: 16px;
+  height: 16px;
+  background: var(--red);
+  border-radius: 50%;
+  animation: map-pulse 2s ease-in-out infinite;
+}
+
+.map-dot::before {
+  content: '';
+  position: absolute;
+  inset: -8px;
+  border: 2px solid var(--red);
+  border-radius: 50%;
+  animation: map-ring 2s ease-in-out infinite;
+}
+
+.map-dot::after {
+  content: '';
+  position: absolute;
+  inset: -20px;
+  border: 1px solid var(--red);
+  border-radius: 50%;
+  animation: map-ring 2s ease-in-out infinite 0.5s;
+}
+
+@keyframes map-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.7; transform: scale(1.2); }
+}
+
+@keyframes map-ring {
+  0% { transform: scale(0.8); opacity: 0.6; }
+  100% { transform: scale(2); opacity: 0; }
+}
+
+.map-coords {
+  position: absolute;
+  bottom: 1rem;
+  right: 1.5rem;
+  font-family: 'Source Code Pro', monospace;
+  font-size: 0.65rem;
+  color: var(--interpol-blue);
+  letter-spacing: 1px;
+}
+
+.map-location-name {
+  position: absolute;
+  top: calc(55% + 18px);
+  left: 45%;
+  transform: translateX(-50%);
+  font-family: 'Source Code Pro', monospace;
+  font-size: 0.7rem;
+  color: var(--red);
+  letter-spacing: 3px;
+  white-space: nowrap;
+}
+
+/* Platforms panel */
+.platform-list {
+  list-style: none;
+}
+
+.platform-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+  font-family: 'Source Code Pro', monospace;
+  font-size: 0.85rem;
+}
+
+.platform-check {
+  color: var(--red);
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+.platform-check.pending {
+  animation: flicker-fast 0.3s ease infinite;
+  color: var(--gold);
+}
+
+@keyframes flicker-fast {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.2; }
+}
+
+.platform-name { color: var(--white); }
+.platform-name.pending-text { color: var(--gold); opacity: 0.7; }
+
+.platform-status {
+  margin-left: auto;
+  font-size: 0.6rem;
+  letter-spacing: 2px;
+  color: var(--red);
+}
+
+.platform-status.pending-status { color: var(--gold); }
+
+/* ── ST GEORGES MALL ── */
+#stgeorges { position: relative; }
+
+.intel-briefing {
+  background: rgba(0,0,0,0.2);
+  border: 1px solid rgba(255,255,255,0.06);
+  padding: 2.5rem;
+  margin-bottom: 2rem;
+  position: relative;
+}
+
+.intel-briefing::before {
+  content: 'TOP SECRET // NOFORN';
+  position: absolute;
+  top: -10px;
+  left: 2rem;
+  font-family: 'Source Code Pro', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 3px;
+  color: var(--red);
+  background: var(--navy);
+  padding: 0 0.75rem;
+}
+
+.schematic {
+  background: rgba(0, 61, 165, 0.04);
+  border: 1px solid rgba(0, 61, 165, 0.2);
+  padding: 2rem;
+  margin: 2rem 0;
+  font-family: 'Source Code Pro', monospace;
+  font-size: 0.75rem;
+  line-height: 1.4;
+  color: var(--interpol-blue);
+  position: relative;
+  overflow: hidden;
+}
+
+.schematic pre {
+  overflow-x: auto;
+  white-space: pre;
+}
+
+.schematic-label {
+  position: absolute;
+  top: 0.5rem;
+  right: 1rem;
+  font-size: 0.55rem;
+  letter-spacing: 3px;
+  color: var(--gold-dim);
+}
+
+.surveillance-note {
+  padding: 1.25rem 1.5rem;
+  border-left: 3px solid var(--interpol-blue);
+  margin-bottom: 1rem;
+  background: rgba(0, 61, 165, 0.04);
+  font-size: 0.9rem;
+  line-height: 1.7;
+}
+
+.surveillance-time {
+  font-family: 'Source Code Pro', monospace;
+  font-size: 0.65rem;
+  color: var(--gold);
+  letter-spacing: 2px;
+  margin-bottom: 0.5rem;
+}
+
+/* ── WANTED POSTER GENERATOR ── */
+#generator {
+  background: var(--navy-light);
+  border-top: 1px solid rgba(200, 16, 46, 0.15);
+  border-bottom: 1px solid rgba(200, 16, 46, 0.15);
+  max-width: 100%;
+  padding: 5rem 2rem;
+}
+
+.generator-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.generator-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: start;
+}
+
+.gen-form { display: flex; flex-direction: column; gap: 1.5rem; }
+
+.gen-field label {
+  display: block;
+  font-family: 'Source Code Pro', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 3px;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+}
+
+.gen-field input {
+  width: 100%;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid var(--grey-dark);
+  padding: 0.8rem 1rem;
+  color: var(--white);
+  font-family: 'Source Code Pro', monospace;
+  font-size: 0.9rem;
+  outline: none;
+  transition: border-color 0.3s;
+}
+
+.gen-field input:focus { border-color: var(--interpol-blue); }
+
+.gen-btn {
+  background: var(--red);
+  border: none;
+  color: var(--white);
+  font-family: 'Source Code Pro', monospace;
+  font-size: 0.8rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  padding: 1rem 2rem;
+  cursor: pointer;
+  transition: background 0.3s;
+  width: 100%;
+}
+
+.gen-btn:hover { background: var(--red-dark); }
+
+.gen-preview {
+  border: 2px solid var(--grey-dark);
+  padding: 2rem;
+  text-align: center;
+  min-height: 350px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  background: rgba(0,0,0,0.2);
+}
+
+.gen-preview-placeholder {
+  font-family: 'Source Code Pro', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 3px;
+  color: var(--grey-dark);
+  text-transform: uppercase;
+}
+
+.gen-result { display: none; width: 100%; }
+.gen-result.active { display: block; }
+
+.gen-result-label {
+  font-family: 'Source Code Pro', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 4px;
+  color: var(--interpol-blue);
+  margin-bottom: 0.5rem;
+}
+
+.gen-result-wanted {
+  font-family: 'Playfair Display', serif;
+  font-size: 3rem;
+  font-weight: 900;
+  color: var(--red);
+  margin-bottom: 1rem;
+}
+
+.gen-result-name {
+  font-family: 'Source Code Pro', monospace;
+  font-size: 1.2rem;
+  letter-spacing: 3px;
+  color: var(--white);
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+}
+
+.gen-result-crime {
+  font-size: 0.85rem;
+  color: var(--grey);
+  margin-bottom: 0.5rem;
+}
+
+.gen-result-location {
+  font-family: 'Source Code Pro', monospace;
+  font-size: 0.7rem;
+  color: var(--gold);
+  letter-spacing: 2px;
+  margin-bottom: 1.5rem;
+}
+
+.gen-disclaimer {
+  display: none;
+  background: rgba(200, 16, 46, 0.08);
+  border: 1px solid var(--red);
+  padding: 1rem;
+  font-family: 'Source Code Pro', monospace;
+  font-size: 0.7rem;
+  color: var(--red);
+  letter-spacing: 1px;
+  line-height: 1.6;
+  margin-top: 1rem;
+}
+
+.gen-disclaimer.active { display: block; }
+
+/* ── INTERNATIONAL RESPONSE ── */
+#response { position: relative; }
+
+.response-card {
+  background: rgba(255,255,255,0.02);
+  border: 1px solid rgba(255,255,255,0.06);
+  padding: 2rem 2rem 1.5rem;
+  margin-bottom: 1.25rem;
+  position: relative;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.5s ease;
+}
+
+.response-card.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.response-quote {
+  font-size: 1rem;
+  font-style: italic;
+  line-height: 1.8;
+  color: var(--white);
+  margin-bottom: 1rem;
+}
+
+.response-source {
+  font-family: 'Source Code Pro', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 1px;
+  color: var(--gold);
+}
+
+.response-tag {
+  position: absolute;
+  top: 1rem;
+  right: 1.5rem;
+  font-family: 'Source Code Pro', monospace;
+  font-size: 0.5rem;
+  letter-spacing: 2px;
+  color: var(--grey-dark);
+  text-transform: uppercase;
+}
+
+/* ── FINAL STATUS ── */
+#status {
+  text-align: center;
+  padding: 8rem 2rem;
+  position: relative;
+}
+
+.status-badge {
+  display: inline-block;
+  border: 2px solid var(--red);
+  padding: 0.5rem 2.5rem;
+  font-family: 'Source Code Pro', monospace;
+  font-size: 0.8rem;
+  letter-spacing: 6px;
+  color: var(--red);
+  margin-bottom: 2rem;
+  text-transform: uppercase;
+  animation: pulse-red 2s ease-in-out infinite;
+}
+
+.status-main {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  font-weight: 900;
+  color: var(--red);
+  margin-bottom: 2rem;
+}
+
+.status-text {
+  max-width: 650px;
+  margin: 0 auto 2.5rem;
+  font-size: 1rem;
+  line-height: 1.8;
+  color: var(--grey);
+}
+
+.report-btn {
+  background: var(--red);
+  border: 2px solid var(--red);
+  color: var(--white);
+  font-family: 'Source Code Pro', monospace;
+  font-size: 0.85rem;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  padding: 1rem 3rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-bottom: 2rem;
+  display: inline-block;
+}
+
+.report-btn:hover {
+  background: transparent;
+  color: var(--red);
+}
+
+.report-response {
+  display: none;
+  font-family: 'Source Code Pro', monospace;
+  font-size: 0.85rem;
+  color: var(--gold);
+  letter-spacing: 2px;
+  margin-bottom: 2rem;
+  animation: flicker 0.5s ease;
+}
+
+.report-response.active { display: block; }
+
+.self-destruct {
+  font-family: 'Source Code Pro', monospace;
+  font-size: 0.85rem;
+  color: var(--grey);
+  margin-top: 3rem;
+}
+
+.countdown-num {
+  color: var(--red);
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+.just-kidding {
+  display: none;
+  font-family: 'Special Elite', cursive;
+  font-size: 1rem;
+  color: var(--gold);
+  margin-top: 1rem;
+}
+
+.just-kidding.active { display: block; }
+
+/* ── CONFETTI ── */
+.confetti-piece {
+  position: fixed;
+  width: 10px;
+  height: 10px;
+  z-index: 10001;
+  pointer-events: none;
+}
+
+/* ── KONAMI OVERLAY ── */
+#konami-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 14, 26, 0.95);
+  z-index: 10001;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+}
+
+#konami-overlay.active {
+  display: flex;
+  animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.konami-content {
+  text-align: center;
+  max-width: 600px;
+}
+
+.konami-title {
+  font-family: 'Source Code Pro', monospace;
+  font-size: 1rem;
+  letter-spacing: 6px;
+  color: var(--gold);
+  margin-bottom: 2rem;
+  text-transform: uppercase;
+}
+
+.konami-text {
+  font-family: 'Special Elite', cursive;
+  font-size: 1.2rem;
+  line-height: 1.8;
+  color: var(--white);
+  margin-bottom: 2rem;
+}
+
+.konami-close {
+  background: none;
+  border: 1px solid var(--grey-dark);
+  color: var(--grey);
+  font-family: 'Source Code Pro', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 3px;
+  padding: 0.6rem 2rem;
+  cursor: pointer;
+  text-transform: uppercase;
+  transition: all 0.3s;
+}
+
+.konami-close:hover {
+  border-color: var(--white);
+  color: var(--white);
+}
+
+/* ── SCROLL REVEAL ── */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.6s ease;
+}
+
+.reveal.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ── FOOTER ── */
+.site-footer {
+  text-align: center;
+  padding: 3rem 2rem;
+  border-top: 1px solid rgba(255,255,255,0.04);
+  font-family: 'Source Code Pro', monospace;
+  font-size: 0.6rem;
+  color: var(--grey-dark);
+  letter-spacing: 2px;
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 768px) {
+  section { padding: 4rem 1.25rem; }
+
+  .detail-grid {
+    grid-template-columns: 1fr;
+    gap: 0.3rem;
+  }
+
+  .detail-label { margin-top: 0.75rem; }
+
+  .threat-dashboard {
+    grid-template-columns: 1fr;
+  }
+
+  .generator-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .evidence-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .top-bar {
+    font-size: 0.5rem;
+    padding: 0.4rem 1rem;
+  }
+
+  .splash-border {
+    padding: 2rem 1.5rem;
+  }
+
+  .schematic pre {
+    font-size: 0.55rem;
+  }
+
+  .aliases {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 480px) {
+  .wanted-text {
+    font-size: clamp(3.5rem, 20vw, 6rem);
+  }
+
+  .mugshot-area {
+    width: 150px;
+    height: 190px;
+  }
+
+  .access-input-wrap {
+    flex-direction: column;
+  }
+
+  .access-btn {
+    border-left: 1px solid var(--red);
+    border-top: none;
+  }
+}
+
+/* ── REDACTED TEXT ── */
+.redacted {
+  background: var(--white);
+  color: var(--white);
+  padding: 0 0.25rem;
+  cursor: pointer;
+  transition: all 0.4s ease;
+  user-select: none;
+}
+
+.redacted:hover,
+.redacted.revealed-text {
+  background: transparent;
+  color: var(--gold);
+}
+
+/* ── NOISE TEXTURE ── */
+.noise {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9998;
+  opacity: 0.015;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+}
+</style>
+</head>
+<body>
+
+<div class="noise"></div>
+
+<!-- ████████████████████████████████████████████████████████████████
+     SECTION 1: SPLASH / ENTRY SCREEN
+     ████████████████████████████████████████████████████████████████ -->
+<div id="splash">
+  <div class="splash-inner">
+    <div class="splash-border">
+      <div class="splash-title">Classified &mdash; Authorization Required</div>
+      <div class="splash-subtitle">INTERPOL Secure Document System v4.7.2</div>
+
+      <div class="splash-label">Enter Access Code</div>
+      <div class="access-input-wrap">
+        <input type="text" class="access-input" id="accessCode" placeholder="XXXXXX" maxlength="12" autocomplete="off" spellcheck="false">
+        <button class="access-btn" id="accessBtn" onclick="handleAccess()">Verify</button>
+      </div>
+
+      <div class="verifying-msg" id="verifyMsg">
+        <span id="verifyText">VERIFYING...</span>
+      </div>
+
+      <p class="splash-disclaimer">
+        This document contains information classified under the<br>
+        International Ad Fraud Prevention Treaty of 2019.<br><br>
+        Unauthorized access will be reported to INTERPOL Cyber Division.<br>
+        All sessions are monitored and logged.
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- ████████████████████████████████████████████████████████████████
+     MAIN CONTENT
+     ████████████████████████████████████████████████████████████████ -->
+<div id="main-content">
+
+  <!-- TOP BAR -->
+  <div class="top-bar" id="topBar">
+    <span>INTERPOL // FILE NO. ICR-2024-7742</span>
+    <span class="top-bar-red">ACTIVE RED NOTICE</span>
+    <span>CLEARANCE: LEVEL 4</span>
+  </div>
+
+  <!-- ████████████████████████████████████████████████████████████████
+       SECTION 2: HERO — THE RED NOTICE
+       ████████████████████████████████████████████████████████████████ -->
+  <section id="hero">
+    <div class="interpol-header">
+      <div class="interpol-logo">ICPO</div>
+      <div>
+        <div class="interpol-title-text">International Criminal Police Organization</div>
+        <div class="interpol-title-text" style="font-size:0.6rem; opacity:0.6; margin-top:2px;">General Secretariat &mdash; Lyon, France</div>
+      </div>
+    </div>
+
+    <div style="margin: 1.5rem 0;">
+      <span class="notice-type">Red Notice &mdash; A-7742/2024</span>
+    </div>
+
+    <div class="wanted-text" id="wantedText" onclick="handleWantedClick()">WANTED</div>
+    <div class="nice-try" id="niceTry">NICE TRY, AGENT</div>
+
+    <div class="mugshot-area">
+      <svg class="mugshot-silhouette" viewBox="0 0 100 125" fill="currentColor" style="color: var(--grey);">
+        <circle cx="50" cy="35" r="22"/>
+        <ellipse cx="50" cy="100" rx="38" ry="30"/>
+      </svg>
+      <div class="mugshot-label">PHOTO REDACTED &mdash; SECURITY PROTOCOL 9A</div>
+    </div>
+
+    <div class="subject-details reveal">
+      <div class="detail-grid">
+        <div class="detail-label">Subject Name</div>
+        <div class="detail-value" style="font-weight:600; font-size:1.1rem;">KEEGAN MORGAN</div>
+
+        <div class="detail-label">Known Aliases</div>
+        <div class="detail-value">
+          <div class="aliases">
+            <span class="alias-tag">The Algorithm Whisperer</span>
+            <span class="alias-tag">Cape Town's ROAS King</span>
+            <span class="alias-tag">The Stellenbosch Scaler</span>
+          </div>
+        </div>
+
+        <div class="detail-label">Nationality</div>
+        <div class="detail-value">South African</div>
+
+        <div class="detail-label">Date of Birth</div>
+        <div class="detail-value"><span class="redacted">CLASSIFIED</span></div>
+
+        <div class="detail-label">Last Known Location</div>
+        <div class="detail-value">4th Floor, 5 St Georges Mall, Cape Town 8001</div>
+
+        <div class="detail-label">Affiliations</div>
+        <div class="detail-value">Entrepreneur Babes, ambitious., Keegan Morgan Projects (front company)</div>
+
+        <div class="detail-label">Education</div>
+        <div class="detail-value">Stellenbosch University &mdash; B.Com Investments &amp; Securities (suspected cover)</div>
+
+        <div class="detail-label">Risk Level</div>
+        <div class="detail-value" style="color:var(--red); font-weight:600;">EXTREME &mdash; DO NOT ENGAGE</div>
+      </div>
+
+      <div class="charges-section">
+        <div class="charges-title">Formal Charges Filed</div>
+
+        <div class="charge-item reveal">
+          <span class="charge-number">Count I</span>
+          Unauthorized scaling of e-commerce revenue across multiple sovereign ad platforms, in direct violation of the Digital Advertising Containment Act of 2021.
+        </div>
+
+        <div class="charge-item reveal">
+          <span class="charge-number">Count II</span>
+          Conspiracy to achieve Return on Ad Spend (ROAS) exceeding legal limits as defined by the International Marketing Regulatory Council.
+        </div>
+
+        <div class="charge-item reveal">
+          <span class="charge-number">Count III</span>
+          Operating a performance marketing operation from a 4th floor office without proper containment protocols, in violation of High-Altitude Ad Operations statutes.
+        </div>
+
+        <div class="charge-item reveal">
+          <span class="charge-number">Count IV</span>
+          Simultaneous cross-platform optimization across Facebook, TikTok, and Google &mdash; a feat previously classified as theoretically impossible by the Tri-Platform Accord of 2020.
+        </div>
+      </div>
+    </div>
+
+    <div class="classified-stamp" style="top:15%; right:5%;">TOP SECRET</div>
+  </section>
+
+  <!-- ████████████████████████████████████████████████████████████████
+       SECTION 3: CRIMINAL HISTORY TIMELINE
+       ████████████████████████████████████████████████████████████████ -->
+  <section id="timeline">
+    <div class="section-label reveal">Intelligence Dossier // Section III</div>
+    <div class="section-title reveal">Criminal History</div>
+    <div class="section-divider reveal"></div>
+
+    <p class="reveal" style="color:var(--grey); margin-bottom:3rem; font-size:0.9rem; max-width:700px;">
+      The following timeline has been compiled from surveillance records, intercepted communications, and intelligence gathered by INTERPOL's Digital Crimes Unit over a six-year monitoring period.
+    </p>
+
+    <div class="timeline-container">
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-year">2018</div>
+        <div class="timeline-content">
+          Subject enrolled at Stellenbosch University under the guise of studying "Investments and Securities." Investigators now believe this was a cover. No legitimate student shows this level of focus. Surveillance initiated.
+          <div class="timeline-classification">Classification: AMBER // Monitoring Phase</div>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-year">2019</div>
+        <div class="timeline-content">
+          Subject became an Uber Fleet Partner, managing entire driver networks at an age most humans are still figuring out laundry. This early display of operational scale should have triggered immediate intervention. It did not. This failure has been noted.
+          <div class="timeline-classification">Classification: AMBER // First Operational Activity</div>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-year">2020</div>
+        <div class="timeline-content">
+          Internship at Skybound Capital Group. Subject gained intimate knowledge of financial systems, capital flows, and investment structures. In hindsight, this was a critical red flag. He wasn't learning &mdash; he was arming himself.
+          <div class="timeline-classification">Classification: ORANGE // Intelligence Gathering Phase</div>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-year">2021</div>
+        <div class="timeline-content">
+          Joined IAG Media. First confirmed contact with Facebook Ads Manager. <strong>This is where things went wrong.</strong> Within months, subject was scaling e-commerce brands on Facebook, TikTok, and Google Ads simultaneously. INTERPOL's Tri-Platform Alert Protocol was activated for the first time in 14 months.
+          <div class="timeline-classification">Classification: RED // Active Threat Confirmed</div>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-year">2022</div>
+        <div class="timeline-content">
+          Defected to Entrepreneur Babes. Began scaling operations across Facebook, TikTok, AND Google simultaneously. Three platforms. No one had attempted this configuration before without triggering automated safeguards. Subject appeared to bypass all of them. Investigation upgraded to Priority One.
+          <div class="timeline-classification">Classification: RED // Multi-Platform Breach</div>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-year">2023</div>
+        <div class="timeline-content">
+          Subject also joined ambitious. &mdash; now operating across TWO agencies. Intelligence suggests the subject has developed an ability to optimize campaigns in parallel that defies current models of human cognitive capacity. Containment deemed unlikely. Emergency protocols activated.
+          <div class="timeline-classification">Classification: RED // Dual-Agency Operations</div>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-year">2024</div>
+        <div class="timeline-content">
+          Registered "Keegan Morgan Projects" &mdash; a front company at 5 St Georges Mall, Cape Town. 4th floor. We believe the 4th floor was chosen deliberately to avoid ground-level surveillance. Companies registration number traced. Shell company structure under review. Subject now fully operational and independent. All previous attempts at containment have been formally classified as failures.
+          <div class="timeline-classification">Classification: BLACK // Uncontained</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="classified-stamp" style="bottom:10%; left:5%;">EYES ONLY</div>
+  </section>
+
+  <!-- ████████████████████████████████████████████████████████████████
+       SECTION 4: EVIDENCE ROOM
+       ████████████████████████████████████████████████████████████████ -->
+  <section id="evidence">
+    <div class="section-label reveal">Seized Materials // Section IV</div>
+    <div class="section-title reveal">Evidence Room</div>
+    <div class="section-divider reveal"></div>
+
+    <p class="reveal" style="color:var(--grey); margin-bottom:3rem; font-size:0.9rem; max-width:700px;">
+      The following exhibits were recovered during coordinated raids on the subject's known operational locations. Handle with caution. Some items may still contain active campaign data.
+    </p>
+
+    <div class="evidence-grid">
+      <div class="evidence-card">
+        <div class="evidence-header">
+          <span class="evidence-tag">EXHIBIT A</span>
+          <span class="evidence-status">Seized &mdash; Under Analysis</span>
+        </div>
+        <div class="evidence-body">
+          <div class="evidence-desc">
+            Facebook Ads Manager screenshots showing ROAS levels that should not be physically possible. Data analysis team has run the numbers <span class="evidence-redacted">fourteen times</span>. Results remain unchanged. The laws of digital advertising may need to be rewritten.
+          </div>
+        </div>
+        <div class="evidence-footer">Evidence Locker 7A &mdash; Cyber Crimes Division</div>
+      </div>
+
+      <div class="evidence-card">
+        <div class="evidence-header">
+          <span class="evidence-tag">EXHIBIT B</span>
+          <span class="evidence-status">Seized &mdash; Quarantined</span>
+        </div>
+        <div class="evidence-body">
+          <div class="evidence-desc">
+            A TikTok campaign that achieved virality in <span class="evidence-redacted">3 sovereign nations</span> simultaneously. Cross-border digital influence of this magnitude requires authorization from the UN Digital Commerce Committee. No such authorization was ever filed.
+          </div>
+        </div>
+        <div class="evidence-footer">Evidence Locker 7A &mdash; Digital Containment</div>
+      </div>
+
+      <div class="evidence-card">
+        <div class="evidence-header">
+          <span class="evidence-tag">EXHIBIT C</span>
+          <span class="evidence-status">Seized &mdash; Restricted</span>
+        </div>
+        <div class="evidence-body">
+          <div class="evidence-desc">
+            Google Ads account with a Quality Score so high it triggered an internal Google investigation. The score of <span class="evidence-redacted">10/10 across all campaigns</span> was initially flagged as a system error. It was not an error.
+          </div>
+        </div>
+        <div class="evidence-footer">Evidence Locker 7B &mdash; Platform Integrity</div>
+      </div>
+
+      <div class="evidence-card">
+        <div class="evidence-header">
+          <span class="evidence-tag">EXHIBIT D</span>
+          <span class="evidence-status">Seized &mdash; Verification Pending</span>
+        </div>
+        <div class="evidence-body">
+          <div class="evidence-desc">
+            Subject's Stellenbosch University diploma in Investments &amp; Securities. Believed to be a forgery &mdash; no legitimate university would produce someone this dangerous. Forensic document analysis is ongoing. The university has <span class="evidence-redacted">declined to comment</span>.
+          </div>
+        </div>
+        <div class="evidence-footer">Evidence Locker 12C &mdash; Document Forensics</div>
+      </div>
+
+      <div class="evidence-card">
+        <div class="evidence-header">
+          <span class="evidence-tag">EXHIBIT E</span>
+          <span class="evidence-status">Active Surveillance</span>
+        </div>
+        <div class="evidence-body">
+          <div class="evidence-desc">
+            Instagram account @keeganmorgan2 &mdash; only 26 posts but 422 followers. That is <span class="evidence-redacted">16.2 followers per post</span>. This ratio is under active investigation by the Social Media Analytics Division. No known civilian has achieved this efficiency without paid promotion. Subject denies all charges.
+          </div>
+        </div>
+        <div class="evidence-footer">Evidence Locker 3D &mdash; Social Intelligence</div>
+      </div>
+    </div>
+
+    <div class="classified-stamp" style="top:8%; right:3%;">EVIDENCE</div>
+  </section>
+
+  <!-- ████████████████████████████████████████████████████████████████
+       SECTION 5: WITNESS TESTIMONIES
+       ████████████████████████████████████████████████████████████████ -->
+  <section id="witnesses">
+    <div class="section-label reveal">Sworn Depositions // Section V</div>
+    <div class="section-title reveal">Witness Testimonies</div>
+    <div class="section-divider reveal"></div>
+
+    <p class="reveal" style="color:var(--grey); margin-bottom:3rem; font-size:0.9rem; max-width:700px;">
+      The following statements were taken under oath from individuals with direct knowledge of the subject's operations. Identities have been redacted for the witnesses' protection.
+    </p>
+
+    <div class="testimony-card">
+      <div class="testimony-classification">DEPOSITION 001 // SWORN</div>
+      <div class="testimony-quote">
+        "I had been in performance marketing for nine years. Nine years. Then this kid from Cape Town shows up and within six months, every single one of my clients is asking why their ROAS isn't as high as 'that Morgan guy's.' I lost three accounts. Three. I'm not bitter. I'm just here to state facts under oath."
+      </div>
+      <div class="testimony-source">&mdash; Rival Media Buyer, Identity Protected [Witness 001-A]</div>
+    </div>
+
+    <div class="testimony-card">
+      <div class="testimony-classification">DEPOSITION 002 // SWORN</div>
+      <div class="testimony-quote">
+        "We hired Keegan to scale our e-commerce brand. Within ninety days, our revenue had increased to a level that our accountant said was 'mathematically concerning.' Our warehouse couldn't keep up. Our supplier asked if we'd merged with Amazon. We had not merged with Amazon. We had hired Keegan Morgan."
+      </div>
+      <div class="testimony-source">&mdash; E-Commerce Brand Owner, Identity Protected [Witness 002-B]</div>
+    </div>
+
+    <div class="testimony-card">
+      <div class="testimony-classification">DEPOSITION 003 // SWORN</div>
+      <div class="testimony-quote">
+        "I work on the optimization team at a major social media platform. I'm not authorized to say which one, but you can probably guess. In Q3 of 2023, we detected anomalous optimization patterns originating from a single IP address in Cape Town. The patterns were so efficient they were flagged as potential bot activity. They were not bots. It was one person."
+      </div>
+      <div class="testimony-source">&mdash; Algorithm Engineer, [PLATFORM REDACTED] [Witness 003-C]</div>
+    </div>
+
+    <div class="testimony-card">
+      <div class="testimony-classification">DEPOSITION 004 // SWORN</div>
+      <div class="testimony-quote">
+        "Keegan was a student in my Investments and Securities program. Exceptional grades. Always in the front row. At the time I thought he was destined for asset management. I now realize I was witnessing something far more dangerous taking shape. I should have seen the signs. The way he analyzed risk-to-reward ratios... it wasn't academic curiosity. It was preparation."
+      </div>
+      <div class="testimony-source">&mdash; Professor, Stellenbosch University, Department of Finance [Witness 004-D]</div>
+    </div>
+
+    <div class="testimony-card">
+      <div class="testimony-classification">DEPOSITION 005 // SWORN</div>
+      <div class="testimony-quote">
+        "He managed our entire fleet. Scheduling, logistics, driver relations &mdash; the works. I drove for him for eight months before I found out he was barely old enough to rent a car himself. Barely. I had been taking operational instructions from someone who couldn't legally book a rental vehicle in most countries. That stays with you."
+      </div>
+      <div class="testimony-source">&mdash; Former Uber Fleet Driver, Cape Town Region [Witness 005-E]</div>
+    </div>
+
+    <div class="classified-stamp" style="top:12%; right:8%;">UNDER OATH</div>
+  </section>
+
+  <!-- ████████████████████████████████████████████████████████████████
+       SECTION 6: THREAT LEVEL ASSESSMENT
+       ████████████████████████████████████████████████████████████████ -->
+  <div id="threat-level">
+    <div class="threat-inner">
+      <div class="section-label reveal">Threat Analysis // Section VI</div>
+      <div class="section-title reveal">Threat Level Assessment</div>
+      <div class="section-divider reveal"></div>
+
+      <div class="threat-dashboard">
+        <div class="threat-panel">
+          <div class="panel-title">Current Threat Level</div>
+          <div class="threat-meter">
+            <div class="threat-fill" id="threatFill"></div>
+          </div>
+          <div class="threat-labels">
+            <span>LOW</span>
+            <span>GUARDED</span>
+            <span>ELEVATED</span>
+            <span>HIGH</span>
+            <span>CRITICAL</span>
+          </div>
+          <div class="threat-status-text" id="threatText" style="color:var(--gold);">ELEVATED</div>
+        </div>
+
+        <div class="threat-panel">
+          <div class="panel-title">Live Ad Spend Tracker</div>
+          <div class="spend-counter" id="spendCounter">R 2,847,291</div>
+          <div class="spend-label">Estimated monthly ad spend under subject's control</div>
+          <div class="spend-rate" id="spendRate">+ R 347 / second</div>
+        </div>
+
+        <div class="threat-panel map-panel">
+          <div class="panel-title" style="position:relative; z-index:2;">Subject Location &mdash; Live Tracking</div>
+          <div class="map-grid"></div>
+          <div class="map-dot"></div>
+          <div class="map-location-name">5 St Georges Mall, Cape Town</div>
+          <div class="map-coords">33.9249 S, 18.4241 E</div>
+          <div class="map-label" style="top:20%; left:10%;">Atlantic Ocean</div>
+          <div class="map-label" style="top:30%; right:10%;">Indian Ocean</div>
+          <div class="map-label" style="top:75%; left:50%; transform:translateX(-50%);">Southern Hemisphere</div>
+        </div>
+
+        <div class="threat-panel">
+          <div class="panel-title">Platforms Compromised</div>
+          <ul class="platform-list">
+            <li class="platform-item">
+              <span class="platform-check">&#x2717;</span>
+              <span class="platform-name">Facebook / Meta Ads</span>
+              <span class="platform-status">COMPROMISED</span>
+            </li>
+            <li class="platform-item">
+              <span class="platform-check">&#x2717;</span>
+              <span class="platform-name">TikTok Ads</span>
+              <span class="platform-status">COMPROMISED</span>
+            </li>
+            <li class="platform-item">
+              <span class="platform-check">&#x2717;</span>
+              <span class="platform-name">Google Ads</span>
+              <span class="platform-status">COMPROMISED</span>
+            </li>
+            <li class="platform-item">
+              <span class="platform-check pending">&#x2717;</span>
+              <span class="platform-name pending-text">LinkedIn Ads</span>
+              <span class="platform-status pending-status">PENDING</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="threat-panel">
+          <div class="panel-title">Operational Statistics</div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:1.5rem;">
+            <div>
+              <div style="font-family:'Source Code Pro',monospace; font-size:1.8rem; font-weight:700; color:var(--red);">3</div>
+              <div style="font-family:'Source Code Pro',monospace; font-size:0.6rem; color:var(--grey); letter-spacing:2px;">PLATFORMS ACTIVE</div>
+            </div>
+            <div>
+              <div style="font-family:'Source Code Pro',monospace; font-size:1.8rem; font-weight:700; color:var(--red);">2</div>
+              <div style="font-family:'Source Code Pro',monospace; font-size:0.6rem; color:var(--grey); letter-spacing:2px;">AGENCIES CONCURRENT</div>
+            </div>
+            <div>
+              <div style="font-family:'Source Code Pro',monospace; font-size:1.8rem; font-weight:700; color:var(--red);">6+</div>
+              <div style="font-family:'Source Code Pro',monospace; font-size:0.6rem; color:var(--grey); letter-spacing:2px;">YEARS ACTIVE</div>
+            </div>
+            <div>
+              <div style="font-family:'Source Code Pro',monospace; font-size:1.8rem; font-weight:700; color:var(--red);">0</div>
+              <div style="font-family:'Source Code Pro',monospace; font-size:0.6rem; color:var(--grey); letter-spacing:2px;">CONTAINMENT SUCCESS</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ████████████████████████████████████████████████████████████████
+       SECTION 7: THE ST GEORGES MALL OPERATION
+       ████████████████████████████████████████████████████████████████ -->
+  <section id="stgeorges">
+    <div class="section-label reveal">Intelligence Briefing // Section VII</div>
+    <div class="section-title reveal">The St Georges Mall Operation</div>
+    <div class="section-divider reveal"></div>
+
+    <div class="intel-briefing reveal">
+      <p style="font-size:0.9rem; line-height:1.8; margin-bottom:1.5rem;">
+        INTERPOL's Digital Crimes Task Force has designated 5 St Georges Mall, Cape Town 8001, as a <strong style="color:var(--red);">Level 4 Containment Zone</strong>. The 4th floor of this building serves as the primary operational headquarters for Keegan Morgan Projects &mdash; a registered entity believed to be a front for the subject's cross-platform advertising operations.
+      </p>
+      <p style="font-size:0.9rem; line-height:1.8; color:var(--grey);">
+        Multiple surveillance teams have been deployed to the location since Q4 2024. Their findings are summarized below. All field agents have been advised to maintain a minimum safe distance of 200 meters from the building to avoid being retargeted by the subject's remarketing campaigns.
+      </p>
+    </div>
+
+    <div class="schematic reveal">
+      <div class="schematic-label">FLOOR PLAN // CLASSIFIED</div>
+<pre>
+    5 ST GEORGES MALL — 4TH FLOOR LAYOUT
+    ======================================
+
+    +---------------------------------------------------+
+    |                                                   |
+    |   +---------+   +---------------------------+     |
+    |   | SERVER  |   |                           |     |
+    |   | ROOM    |   |    PRIMARY OPERATIONS     |     |
+    |   | [!]     |   |    COMMAND CENTER         |     |
+    |   |         |   |                           |     |
+    |   +---------+   |   [6 MONITORS CONFIRMED]  |     |
+    |                 |   [ROAS DASHBOARD LIVE]    |     |
+    |   +---------+   |                           |     |
+    |   | MEETING |   +---------------------------+     |
+    |   | ROOM    |                                     |
+    |   | "THE    |   +---------------------------+     |
+    |   | WAR     |   |   CAMPAIGN OPTIMIZATION   |     |
+    |   | ROOM"   |   |   LABORATORY              |     |
+    |   +---------+   |   [A/B TESTING FACILITY]  |     |
+    |                 +---------------------------+     |
+    |                                                   |
+    |   [ELEVATOR]  [STAIRWELL]  [EMERGENCY EXIT]       |
+    +---------------------------------------------------+
+
+    LEGEND:  [!] = High-energy zone (ad spend exceeds R50K/day)
+</pre>
+    </div>
+
+    <div class="surveillance-note reveal">
+      <div class="surveillance-time">OBSERVATION LOG // 06:00 - 12:00</div>
+      Subject arrives at approximately 08:00. Within 14 minutes of arrival, ad spend across the Southern Hemisphere increases by 340%. Surveillance drones have confirmed that the subject's first action upon arrival is opening six separate Ads Manager dashboards simultaneously. The screens emit a faint glow visible from street level.
+    </div>
+
+    <div class="surveillance-note reveal">
+      <div class="surveillance-time">OBSERVATION LOG // 12:00 - 18:00</div>
+      Between 12:00 and 13:00, there is a brief reduction in ad activity. Analysts believe this corresponds to a lunch break, though satellite imagery suggests the subject continues to optimize campaigns on a mobile device while eating. Subject departs at approximately 18:00. Ad spend does not decrease. Automated campaigns continue operating through the night.
+    </div>
+
+    <div class="surveillance-note reveal">
+      <div class="surveillance-time">INFILTRATION REPORT // FAILED OPERATIONS</div>
+      Multiple attempts to infiltrate the office have failed. In Operation BLUE FALCON (March 2024), an undercover agent posing as a delivery driver was retargeted within 4 minutes of entering the building's Wi-Fi range. The agent reported receiving personalized ads for INTERPOL merchandise before reaching the 2nd floor. The operation was aborted. The subject's campaign optimization creates a digital perimeter that redirects all surveillance assets to remarketing audiences.
+    </div>
+
+    <div class="classified-stamp" style="top:6%; left:8%; transform:rotate(-8deg);">NOFORN</div>
+  </section>
+
+  <!-- ████████████████████████████████████████████████████████████████
+       SECTION 8: WANTED POSTER GENERATOR
+       ████████████████████████████████████████████████████████████████ -->
+  <div id="generator">
+    <div class="generator-inner">
+      <div class="section-label reveal">Interactive Module // Section VIII</div>
+      <div class="section-title reveal">Wanted Poster Generator</div>
+      <div class="section-divider reveal"></div>
+
+      <p class="reveal" style="color:var(--grey); margin-bottom:3rem; font-size:0.9rem; max-width:700px;">
+        INTERPOL's automated Red Notice system allows authorized agents to generate preliminary wanted notices. Enter suspect details below.
+      </p>
+
+      <div class="generator-grid reveal">
+        <div class="gen-form">
+          <div class="gen-field">
+            <label for="genName">Subject Name</label>
+            <input type="text" id="genName" placeholder="Enter suspect name" autocomplete="off" spellcheck="false">
+          </div>
+          <div class="gen-field">
+            <label for="genCrime">Alleged Crime</label>
+            <input type="text" id="genCrime" placeholder="Describe the offense" autocomplete="off" spellcheck="false">
+          </div>
+          <div class="gen-field">
+            <label for="genLocation">Last Seen Location</label>
+            <input type="text" id="genLocation" placeholder="City, Country" autocomplete="off" spellcheck="false">
+          </div>
+          <button class="gen-btn" onclick="generatePoster()">Generate Red Notice</button>
+        </div>
+
+        <div class="gen-preview" id="genPreview">
+          <div class="gen-preview-placeholder" id="genPlaceholder">
+            Notice preview will appear here
+          </div>
+          <div class="gen-result" id="genResult">
+            <div class="gen-result-label">INTERPOL RED NOTICE</div>
+            <div class="gen-result-wanted">WANTED</div>
+            <div class="gen-result-name" id="genResultName"></div>
+            <div class="gen-result-crime" id="genResultCrime"></div>
+            <div class="gen-result-location" id="genResultLocation"></div>
+          </div>
+          <div class="gen-disclaimer" id="genDisclaimer">
+            NOTE: This individual's threat level is negligible compared to Subject MORGAN. File closed. Resources have been reallocated to the ongoing Morgan investigation.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ████████████████████████████████████████████████████████████████
+       SECTION 9: INTERNATIONAL RESPONSE
+       ████████████████████████████████████████████████████████████████ -->
+  <section id="response">
+    <div class="section-label reveal">Intercepted Communications // Section IX</div>
+    <div class="section-title reveal">International Response</div>
+    <div class="section-divider reveal"></div>
+
+    <p class="reveal" style="color:var(--grey); margin-bottom:3rem; font-size:0.9rem; max-width:700px;">
+      The following communications have been intercepted by INTERPOL's Signal Intelligence Division. They confirm that the subject's operations have drawn attention at the highest levels of the global technology and advertising industry.
+    </p>
+
+    <div class="response-card">
+      <div class="response-tag">Intercepted // Meta Internal</div>
+      <div class="response-quote">
+        "Meta Platforms has formally requested that Mr. Morgan slow down. Our ad delivery systems were not designed to handle optimization of this magnitude from a single operator. We are considering whether to classify him as a platform-level event."
+      </div>
+      <div class="response-source">&mdash; Internal Meta Memo, Leaked, Q2 2024</div>
+    </div>
+
+    <div class="response-card">
+      <div class="response-tag">Intercepted // Google Internal</div>
+      <div class="response-quote">
+        "We've never seen conversion rates like this. We're not sure our servers can handle it. The Mountain View team has escalated this to infrastructure. They're asking if it's a DDoS attack. It's not. It's one man in Cape Town."
+      </div>
+      <div class="response-source">&mdash; Anonymous Google Engineer, Internal Slack Channel</div>
+    </div>
+
+    <div class="response-card">
+      <div class="response-tag">Intercepted // Uber Corporate</div>
+      <div class="response-quote">
+        "He was managing my drivers before he could legally drink. Scheduling, logistics, client relationships &mdash; all of it. I should have known then. The efficiency wasn't normal. Nobody optimizes a fleet like that unless they're going to optimize everything."
+      </div>
+      <div class="response-source">&mdash; Former Uber Regional Manager, Cape Town Division</div>
+    </div>
+
+    <div class="response-card">
+      <div class="response-tag">Intercepted // Academic</div>
+      <div class="response-quote">
+        "The Stellenbosch Investment program has been placed under review following the Morgan incident. We are conducting a comprehensive audit of our curriculum to determine how it could produce someone capable of this level of cross-platform disruption. All findings will remain confidential."
+      </div>
+      <div class="response-source">&mdash; University Spokesperson, Stellenbosch University</div>
+    </div>
+
+    <div class="response-card">
+      <div class="response-tag">Intercepted // Agency Internal</div>
+      <div class="response-quote">
+        "Entrepreneur Babes was supposed to be a safe, predictable performance marketing environment. Then Keegan happened. Within weeks, every KPI benchmark we had was obsolete. We had to recalibrate our entire measurement framework. Twice."
+      </div>
+      <div class="response-source">&mdash; Undisclosed Source, Agency Leadership</div>
+    </div>
+
+    <div class="classified-stamp" style="bottom:5%; right:3%; transform:rotate(8deg);">SIGINT</div>
+  </section>
+
+  <!-- ████████████████████████████████████████████████████████████████
+       SECTION 10: FINAL STATUS
+       ████████████████████████████████████████████████████████████████ -->
+  <section id="status">
+    <div class="status-badge reveal">Status Update</div>
+
+    <div class="status-main reveal">AT LARGE</div>
+
+    <div class="status-text reveal">
+      Subject remains active in Cape Town, South Africa. All attempts at containment have failed. INTERPOL's Digital Crimes Unit has formally recommended that no further containment operations be attempted, as each failed operation only results in the subject gaining additional remarketing data.
+    </div>
+
+    <p class="reveal" style="color:var(--grey); font-size:0.9rem; max-width:600px; margin:0 auto 3rem; line-height:1.8;">
+      If you have information regarding Keegan Morgan's ad campaigns, do <strong style="color:var(--red);">NOT</strong> attempt to compete. Contact authorities immediately. Do not engage. Do not attempt to reverse-engineer his bidding strategies. Do not visit his LinkedIn. You will be retargeted.
+    </p>
+
+    <button class="report-btn reveal" id="reportBtn" onclick="handleReport()">Report a Sighting</button>
+
+    <div class="report-response" id="reportResponse">
+      Too late. He's already optimized your report.
+    </div>
+
+    <div class="self-destruct reveal" id="selfDestruct">
+      This notice will self-destruct in <span class="countdown-num" id="countdownNum">10</span> seconds...
+    </div>
+
+    <div class="just-kidding" id="justKidding">
+      ...just kidding. Keegan's campaigns are eternal.
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    INTERPOL File ICR-2024-7742 // Classification: TOP SECRET // Distribution: EYES ONLY<br>
+    International Criminal Police Organization &mdash; General Secretariat &mdash; Lyon, France<br><br>
+    This document is the property of INTERPOL's Digital Crimes Division.<br>
+    Unauthorized reproduction is punishable under the International Ad Fraud Prevention Treaty.
+  </footer>
+
+</div><!-- end main-content -->
+
+<!-- ████████████████████████████████████████████████████████████████
+     KONAMI CODE OVERLAY
+     ████████████████████████████████████████████████████████████████ -->
+<div id="konami-overlay">
+  <div class="konami-content">
+    <div class="konami-title">Classified File Unlocked</div>
+    <div style="width:60px; height:2px; background:var(--gold); margin:0 auto 2rem;"></div>
+    <div class="konami-text">
+      Fun fact: Keegan once ran an A/B test on his own birthday party. Variant B had 40% higher attendance, 22% more engagement, and a statistically significant improvement in cake consumption. He has since applied this methodology to all personal events.
+    </div>
+    <button class="konami-close" onclick="closeKonami()">Close File</button>
+  </div>
+</div>
+
+<!-- ████████████████████████████████████████████████████████████████
+     JAVASCRIPT
+     ████████████████████████████████████████████████████████████████ -->
+<script>
+(function() {
+  'use strict';
+
+  /* ── CONSOLE MESSAGES ── */
+  console.log('%c INTERPOL DIGITAL SURVEILLANCE ACTIVE ', 'background:#c8102e;color:white;font-size:14px;font-weight:bold;padding:8px 16px;');
+  console.log('%c Your browsing session has been logged. Subject Morgan has been notified of your interest. ', 'background:#0a0e1a;color:#d4a853;font-size:11px;padding:6px 12px;border:1px solid #d4a853;');
+  console.log('%c All network activity is being monitored by INTERPOL Cyber Division. ', 'background:#0a0e1a;color:#8892a4;font-size:10px;padding:4px 12px;');
+
+  /* ── SPLASH SCREEN ── */
+  var accessCode = document.getElementById('accessCode');
+  var accessBtn = document.getElementById('accessBtn');
+
+  accessCode.addEventListener('keydown', function(e) {
+    if (e.key === 'Enter') handleAccess();
+  });
+
+  window.handleAccess = function() {
+    var verifyMsg = document.getElementById('verifyMsg');
+    var verifyText = document.getElementById('verifyText');
+    accessBtn.disabled = true;
+    accessCode.disabled = true;
+    verifyMsg.classList.add('active');
+
+    var steps = [
+      { text: 'VERIFYING CREDENTIALS...', delay: 0 },
+      { text: 'DECRYPTING CHANNEL...', delay: 800 },
+      { text: 'CONTACTING INTERPOL LYON...', delay: 1600 },
+      { text: 'CLEARANCE LEVEL 4 CONFIRMED', delay: 2400 },
+      { text: 'ACCESS GRANTED', delay: 3000 }
+    ];
+
+    steps.forEach(function(step) {
+      setTimeout(function() {
+        verifyText.textContent = step.text;
+        if (step.text === 'ACCESS GRANTED') {
+          verifyText.style.color = '#4ade80';
+        }
+      }, step.delay);
+    });
+
+    setTimeout(function() {
+      document.getElementById('splash').classList.add('hidden');
+      var main = document.getElementById('main-content');
+      main.style.display = 'block';
+      requestAnimationFrame(function() {
+        main.classList.add('visible');
+      });
+      setTimeout(function() {
+        document.getElementById('topBar').classList.add('visible');
+      }, 500);
+      initScrollObserver();
+      startCountdown();
+      startAdSpend();
+    }, 3600);
+  };
+
+  /* ── SCROLL REVEAL OBSERVER ── */
+  function initScrollObserver() {
+    var revealEls = document.querySelectorAll('.reveal, .timeline-item, .evidence-card, .testimony-card, .response-card');
+    var observer = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('revealed');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
+
+    revealEls.forEach(function(el) {
+      observer.observe(el);
+    });
+  }
+
+  /* ── THREAT LEVEL METER ── */
+  var threatLevels = [
+    { pct: 40, label: 'ELEVATED', color: '#d4a853' },
+    { pct: 55, label: 'HIGH', color: '#e8852a' },
+    { pct: 70, label: 'HIGH', color: '#e85c2a' },
+    { pct: 85, label: 'CRITICAL', color: '#c8102e' },
+    { pct: 95, label: 'CRITICAL', color: '#c8102e' }
+  ];
+
+  function updateThreatLevel() {
+    var section = document.getElementById('threat-level');
+    if (!section) return;
+    var rect = section.getBoundingClientRect();
+    var viewH = window.innerHeight;
+    var progress = 0;
+
+    if (rect.top < viewH && rect.bottom > 0) {
+      progress = Math.max(0, Math.min(1, (viewH - rect.top) / (viewH + rect.height)));
+    }
+
+    var idx = Math.min(Math.floor(progress * threatLevels.length), threatLevels.length - 1);
+    var level = threatLevels[idx];
+
+    var fill = document.getElementById('threatFill');
+    var text = document.getElementById('threatText');
+    if (fill) fill.style.width = level.pct + '%';
+    if (text) {
+      text.textContent = level.label;
+      text.style.color = level.color;
+    }
+  }
+
+  window.addEventListener('scroll', updateThreatLevel, { passive: true });
+
+  /* ── AD SPEND TRACKER ── */
+  var adSpend = 2847291;
+
+  function startAdSpend() {
+    setInterval(function() {
+      adSpend += Math.floor(Math.random() * 500) + 100;
+      var el = document.getElementById('spendCounter');
+      if (el) el.textContent = 'R ' + adSpend.toLocaleString();
+
+      var rate = Math.floor(Math.random() * 200) + 250;
+      var rateEl = document.getElementById('spendRate');
+      if (rateEl) rateEl.textContent = '+ R ' + rate + ' / second';
+    }, 1000);
+  }
+
+  /* ── WANTED TEXT EASTER EGG ── */
+  var wantedClicks = 0;
+
+  window.handleWantedClick = function() {
+    wantedClicks++;
+    var wantedEl = document.getElementById('wantedText');
+    wantedEl.classList.add('glitch');
+    setTimeout(function() { wantedEl.classList.remove('glitch'); }, 400);
+
+    if (wantedClicks >= 5) {
+      document.getElementById('niceTry').classList.add('active');
+      wantedClicks = 0;
+      console.log('%c UNAUTHORIZED ACCESS ATTEMPT DETECTED ', 'background:#c8102e;color:white;font-size:12px;padding:4px 12px;');
+      setTimeout(function() {
+        document.getElementById('niceTry').classList.remove('active');
+      }, 3000);
+    }
+  };
+
+  /* ── WANTED POSTER GENERATOR ── */
+  window.generatePoster = function() {
+    var name = document.getElementById('genName').value.trim();
+    var crime = document.getElementById('genCrime').value.trim();
+    var location = document.getElementById('genLocation').value.trim();
+
+    if (!name) name = 'UNKNOWN SUSPECT';
+    if (!crime) crime = 'Unspecified offenses against advertising best practices';
+    if (!location) location = 'Location unknown';
+
+    document.getElementById('genPlaceholder').style.display = 'none';
+    document.getElementById('genResult').classList.add('active');
+    document.getElementById('genResultName').textContent = name.toUpperCase();
+    document.getElementById('genResultCrime').textContent = 'Charges: ' + crime;
+    document.getElementById('genResultLocation').textContent = 'Last seen: ' + location;
+
+    setTimeout(function() {
+      document.getElementById('genDisclaimer').classList.add('active');
+    }, 1500);
+  };
+
+  /* ── REPORT A SIGHTING ── */
+  window.handleReport = function() {
+    document.getElementById('reportBtn').style.display = 'none';
+    document.getElementById('reportResponse').classList.add('active');
+    launchConfetti();
+    console.log('%c SIGHTING REPORT INTERCEPTED ', 'background:#d4a853;color:#0a0e1a;font-size:12px;font-weight:bold;padding:4px 12px;');
+    console.log('%c Subject Morgan has been notified. Your location has been added to his remarketing audience. ', 'background:#0a0e1a;color:#c8102e;font-size:10px;padding:4px 12px;');
+  };
+
+  /* ── CONFETTI ── */
+  function launchConfetti() {
+    var colors = ['#c8102e', '#003da5', '#d4a853', '#ffffff', '#e8852a'];
+    var container = document.body;
+
+    for (var i = 0; i < 120; i++) {
+      (function(index) {
+        setTimeout(function() {
+          var piece = document.createElement('div');
+          piece.className = 'confetti-piece';
+          piece.style.left = Math.random() * 100 + 'vw';
+          piece.style.top = '-10px';
+          piece.style.width = (Math.random() * 8 + 4) + 'px';
+          piece.style.height = (Math.random() * 8 + 4) + 'px';
+          piece.style.background = colors[Math.floor(Math.random() * colors.length)];
+          piece.style.transform = 'rotate(' + (Math.random() * 360) + 'deg)';
+          piece.style.opacity = String(Math.random() * 0.8 + 0.2);
+          container.appendChild(piece);
+
+          var duration = Math.random() * 2000 + 1500;
+          var startTime = Date.now();
+          var startX = parseFloat(piece.style.left);
+          var drift = (Math.random() - 0.5) * 200;
+          var rotation = Math.random() * 720 - 360;
+
+          function animateConfetti() {
+            var elapsed = Date.now() - startTime;
+            var progress = Math.min(elapsed / duration, 1);
+            var eased = progress * progress;
+
+            piece.style.top = (eased * (window.innerHeight + 50)) + 'px';
+            piece.style.transform = 'translateX(' + (drift * progress) + 'px) rotate(' + (rotation * progress) + 'deg)';
+            piece.style.opacity = String(1 - progress * 0.8);
+
+            if (progress < 1) {
+              requestAnimationFrame(animateConfetti);
+            } else {
+              piece.remove();
+            }
+          }
+          requestAnimationFrame(animateConfetti);
+        }, index * 15);
+      })(i);
+    }
+  }
+
+  /* ── COUNTDOWN TIMER ── */
+  function startCountdown() {
+    var count = 10;
+    var el = document.getElementById('countdownNum');
+    var kidding = document.getElementById('justKidding');
+
+    var timer = setInterval(function() {
+      count--;
+      if (el) el.textContent = count;
+      if (count <= 0) {
+        clearInterval(timer);
+        if (el) el.textContent = '0';
+        if (kidding) kidding.classList.add('active');
+      }
+    }, 1000);
+  }
+
+  /* ── KONAMI CODE ── */
+  var konamiSequence = [38, 38, 40, 40, 37, 39, 37, 39, 66, 65];
+  var konamiIndex = 0;
+
+  document.addEventListener('keydown', function(e) {
+    if (e.keyCode === konamiSequence[konamiIndex]) {
+      konamiIndex++;
+      if (konamiIndex === konamiSequence.length) {
+        konamiIndex = 0;
+        document.getElementById('konami-overlay').classList.add('active');
+        console.log('%c CLASSIFIED FILE UNLOCKED ', 'background:#d4a853;color:#0a0e1a;font-size:14px;font-weight:bold;padding:8px 16px;');
+        console.log('%c You have accessed a Level 5 restricted document. This action has been logged. ', 'background:#0a0e1a;color:#d4a853;font-size:10px;padding:4px 12px;border:1px solid #d4a853;');
+      }
+    } else {
+      konamiIndex = 0;
+      if (e.keyCode === konamiSequence[0]) konamiIndex = 1;
+    }
+  });
+
+  window.closeKonami = function() {
+    document.getElementById('konami-overlay').classList.remove('active');
+  };
+
+  /* ── REDACTED TEXT REVEALS ── */
+  document.addEventListener('click', function(e) {
+    if (e.target.classList.contains('redacted')) {
+      e.target.classList.toggle('revealed-text');
+    }
+  });
+
+  /* ── ADDITIONAL CONSOLE MESSAGES ON SCROLL ── */
+  var scrollMessages = [
+    { threshold: 0.15, msg: '%c SUBJECT DOSSIER ACCESSED — Section II loaded ', style: 'background:#111729;color:#003da5;font-size:10px;padding:3px 10px;' },
+    { threshold: 0.30, msg: '%c EVIDENCE ROOM ENTERED — Handle with care ', style: 'background:#111729;color:#c8102e;font-size:10px;padding:3px 10px;' },
+    { threshold: 0.50, msg: '%c THREAT LEVEL MONITORING ACTIVE ', style: 'background:#111729;color:#d4a853;font-size:10px;padding:3px 10px;' },
+    { threshold: 0.70, msg: '%c WARNING: You are approaching classified operational data ', style: 'background:#c8102e;color:white;font-size:10px;padding:3px 10px;' },
+    { threshold: 0.90, msg: '%c END OF FILE — Your session has been recorded. Subject Morgan thanks you for your interest. ', style: 'background:#0a0e1a;color:#d4a853;font-size:10px;padding:4px 12px;border:1px solid #d4a853;' }
+  ];
+  var scrollMsgFired = {};
+
+  window.addEventListener('scroll', function() {
+    var scrollPct = window.scrollY / (document.body.scrollHeight - window.innerHeight);
+    scrollMessages.forEach(function(m) {
+      if (scrollPct >= m.threshold && !scrollMsgFired[m.threshold]) {
+        scrollMsgFired[m.threshold] = true;
+        console.log(m.msg, m.style);
+      }
+    });
+  }, { passive: true });
+
+})();
+</script>
+</body>
+</html>
